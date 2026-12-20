@@ -154,7 +154,9 @@ UPROGS=\
 	$U/_ps\
 	$U/_sleep\
 	$U/_psinfo\
-        $U/_pstest\
+  $U/_pstest\
+  $U/_psstat\
+
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)

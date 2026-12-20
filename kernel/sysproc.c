@@ -166,4 +166,9 @@ uint64 sys_psinfo(void)
 
 uint64 sys_psfilter(void) { return 0; } // Person 2
 uint64 sys_pscount(void)  { return 0; } // Person 3
-uint64 sys_psstat(void)   { return 0; } // You guys decide
+uint64
+sys_psstat(void)
+{
+  procstat();
+  return 0;
+}
