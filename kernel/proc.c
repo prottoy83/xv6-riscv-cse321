@@ -735,3 +735,55 @@ procinfo(int pid){
   }
   return -1;
 }
+
+void
+procstat(void)
+{
+  struct proc *p;
+  int unused = 0;
+  int used = 0;
+  int sleeping = 0;
+  int runnable = 0;
+  int running = 0;
+  int zombie = 0;
+  int allocated;
+
+  for(p = proc; p < &proc[NPROC]; p++){
+    acquire(&p->lock);
+
+    switch(p->state){
+    case UNUSED:
+      unused++;
+      break;
+    case USED:
+      used++;
+      break;
+    case SLEEPING:
+      sleeping++;
+      break;
+    case RUNNABLE:
+      runnable++;
+      break;
+    case RUNNING:
+      running++;
+      break;
+    case ZOMBIE:
+      zombie++;
+      break;
+    }
+
+    release(&p->lock);
+  }
+
+  allocated = used + sleeping + runnable + running + zombie;
+
+  printk("Process Table Statistics\n");
+  printk("Total Process Slots : %d\n", NPROC);
+  printk("Allocated Processes : %d\n", allocated);
+  printk("USED                : %d\n", used);
+  printk("SLEEPING            : %d\n", sleeping);
+  printk("RUNNABLE            : %d\n", runnable);
+  printk("RUNNING             : %d\n", running);
+  printk("ZOMBIE              : %d\n", zombie);
+  printk("UNUSED              : %d\n", unused);
+}
