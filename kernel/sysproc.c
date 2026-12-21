@@ -164,8 +164,20 @@ uint64 sys_psinfo(void)
   return procinfo(pid); 
 } 
 
-uint64 sys_psfilter(void) { return 0; } // Person 2
-uint64 sys_pscount(void)  { return 0; } // Person 3
+uint64
+sys_psfilter(void)
+{
+  int state;
+
+  argint(0, &state);
+  return procfilter(state);
+}
+
+uint64
+sys_pscount(void)
+{
+  return proccount();
+}
 uint64
 sys_psstat(void)
 {

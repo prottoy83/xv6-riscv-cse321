@@ -787,3 +787,54 @@ procstat(void)
   printk("ZOMBIE              : %d\n", zombie);
   printk("UNUSED              : %d\n", unused);
 }
+
+int
+procfilter(int state)
+{
+  struct proc *p;
+  int count = 0;
+  static char *states[] = {
+    [USED] = "USED",
+    [SLEEPING] = "SLEEPING",
+    [RUNNABLE] = "RUNNABLE",
+    [RUNNING] = "RUNNING",
+    [ZOMBIE] = "ZOMBIE"
+  };
+
+  if (state < USED || state > ZOMBIE)
+    return -1;
+
+  for (p = proc; p < &proc[NPROC]; p++) {
+    acquire(&p->lock);
+
+    if ((int)p->state == state) {
+      if (count == 0)
+        printk("PID\tSTATE\t\tNAME\n");
+
+      printk("%d\t%s\t%s\n", p->pid, states[state], p->name);
+      count++;
+    }
+
+    release(&p->lock);
+  }
+
+  return count;
+}
+
+int
+proccount(void)
+{
+  struct proc *p;
+  int count = 0;
+
+  for (p = proc; p < &proc[NPROC]; p++) {
+    acquire(&p->lock);
+
+    if (p->state != UNUSED)
+      count++;
+
+    release(&p->lock);
+  }
+
+  return count;
+}

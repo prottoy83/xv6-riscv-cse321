@@ -140,7 +140,7 @@ static uint64 (*syscalls[])(void) = {
   [SYS_ps]      = sys_ps,
   [SYS_sleep]   = sys_sleep,
   [SYS_psinfo]  = sys_psinfo,
-  [SYS_psfiler] = sys_psfilter,
+  [SYS_psfilter] = sys_psfilter,
   [SYS_pscount] = sys_pscount,
   [SYS_psstat]  = sys_psstat,
   // clang-format on
