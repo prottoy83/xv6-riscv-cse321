@@ -154,6 +154,8 @@ UPROGS=\
 	$U/_ps\
 	$U/_sleep\
 	$U/_psinfo\
+	$U/_psfilter\
+	$U/_pscount\
   $U/_pstest\
   $U/_psstat\
 
